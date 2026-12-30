@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0">
+  <title>함께 읽는 성경 읽기표</title>
+  <meta name="description" content="어르신도 쉽게 누르고 기록하는 큰 글씨 1년 성경 통독 읽기표입니다.">
+  <meta name="theme-color" content="#355E4B">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="성경읽기표">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta property="og:title" content="함께 읽는 성경 읽기표">
+  <meta property="og:description" content="큰 글씨로 편하게 체크하고 홈 화면에 저장해 매일 읽는 성경 1독표">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23355E4B'/%3E%3Cpath d='M32 30h30c7 0 12 4 12 10v58c-3-4-7-6-12-6H32V30zm64 0H66c-7 0-12 4-12 10v58c3-4 7-6 12-6h30V30z' fill='%23FAF7F2'/%3E%3Cpath d='M64 42v28M52 54h24' stroke='%239A6B2F' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%23355E4B'/%3E%3Cpath d='M42 42h42c9 0 16 6 16 14v82c-4-6-10-8-16-8H42V42zm96 0H96c-9 0-16 6-16 14v82c4-6 10-8 16-8h42V42z' fill='%23FAF7F2'/%3E%3Cpath d='M90 58v38M73 75h34' stroke='%239A6B2F' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-soft: #F3EFE6;
+      --ink: #241E18;
+      --ink-muted: #5C5347;
+      --border: #E0D7C7;
+      --primary: #355E4B;
+      --primary-dark: #254335;
+      --primary-soft: #E5EFE9;
+      --accent: #9A6B2F;
+      --accent-soft: #F8EFE1;
+      --kakao: #FEE500;
+      --kakao-ink: #191919;
+      --danger: #A63A32;
+      --danger-soft: #FCECEB;
+      --radius: 18px;
+      --shadow: 0 4px 16px rgba(36, 30, 24, 0.06);
+      --font-scale: 1;
+    }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body[data-size="sm"] { --font-scale: 1; }
+    body[data-size="md"] { --font-scale: 1.15; }
+    body[data-size="lg"] { --font-scale: 1.3; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      padding-bottom: 100px;
+      overflow-x: hidden;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .app-header {
+      background: linear-gradient(135deg, #2D5140 0%, #3F6F58 100%);
+      color: #FFFFFF;
+      padding: 18px 16px 20px;
+      box-shadow: 0 4px 14px rgba(37, 67, 53, 0.22);
+    }
+
+    .header-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .brand p {
+      font-size: 0.84rem;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+
+    .size-control {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 4px;
+      border-radius: 999px;
+    }
+
+    .size-btn {
+      border: none;
+      background: transparent;
+      color: #FFFFFF;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      min-height: 36px;
+      transition: background 0.18s, color 0.18s;
+      white-space: nowrap;
+    }
+
+    .size-btn.active {
+      background: #FFFFFF;
+      color: var(--primary-dark);
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 16px 14px;
+    }
+
+    /* Progress Card */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .summary-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .summary-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .summary-percent {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 16px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #355E4B, #5B8C72);
+      border-radius: 999px;
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .stat-box {
+      background: var(--surface-soft);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    /* Quick Share Banner */
+    .quick-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .action-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 12px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      min-height: 52px;
+      transition: transform 0.12s, opacity 0.18s;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .action-btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-kakao {
+      background: var(--kakao);
+      color: var(--kakao-ink);
+    }
+
+    .btn-today-jump {
+      background: var(--accent-soft);
+      color: #6B4416;
+      border: 1px solid #E3CDA9;
+    }
+
+    /* Views */
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    /* Today View */
+    .today-card {
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .today-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .nav-arrow {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-weight: 800;
+      border-radius: 12px;
+      padding: 10px 14px;
+      cursor: pointer;
+      min-height: 46px;
+      min-width: 72px;
+    }
+
+    .today-date-wrap {
+      text-align: center;
+    }
+
+    .today-day-badge {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.86rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    .today-date {
+      font-size: 1.18rem;
+      font-weight: 800;
+    }
+
+    .today-reading-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .reading-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      background: var(--surface-soft);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 16px;
+      cursor: pointer;
+      min-height: 60px;
+      transition: background 0.18s, border-color 0.18s;
+    }
+
+    .reading-item.done {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .reading-item-text {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .reading-item-sub {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .check-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2.5px solid #B5A894;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: transparent;
+      flex-shrink: 0;
+      transition: all 0.18s;
+    }
+
+    .reading-item.done .check-circle {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .big-primary-btn {
+      width: 100%;
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 14px;
+      padding: 15px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      cursor: pointer;
+      min-height: 54px;
+      transition: background 0.18s;
+    }
+
+    .big-primary-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .big-primary-btn.all-done {
+      background: var(--accent);
+    }
+
+    .reset-today-row {
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .text-link-btn {
+      border: none;
+      background: transparent;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 6px 10px;
+    }
+
+    /* Filter Bar */
+    .filter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .segment-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--surface-soft);
+      padding: 5px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+
+    .segment-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-weight: 800;
+      padding: 10px 6px;
+      border-radius: 9px;
+      cursor: pointer;
+      min-height: 44px;
+      font-size: 0.92rem;
+    }
+
+    .segment-btn.active {
+      background: var(--surface);
+      color: var(--primary-dark);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .search-input {
+      flex: 1;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      background: #FFFFFF;
+      color: var(--ink);
+      min-height: 46px;
+      min-width: 0;
+    }
+
+    .search-input:focus {
+      outline: 2px solid var(--primary);
+      border-color: var(--primary);
+    }
+
+    .filter-toggle {
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-weight: 700;
+      border-radius: 12px;
+      padding: 0 12px;
+      min-height: 46px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-size: 0.88rem;
+    }
+
+    .filter-toggle.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    /* Books Grid */
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .book-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .book-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 12px;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(36, 30, 24, 0.04);
+      transition: transform 0.12s, border-color 0.18s;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .book-card:active {
+      transform: scale(0.98);
+    }
+
+    .book-card.completed {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .book-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .book-name {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .book-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    .book-card.completed .book-badge {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .book-count {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+
+    .mini-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mini-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+    }
+
+    /* Guide Cards */
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .info-card h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .info-desc {
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+      margin-bottom: 12px;
+    }
+
+    .step-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: var(--surface-soft);
+      padding: 12px 14px;
+      border-radius: 12px;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .step-text strong {
+      color: var(--ink);
+    }
+
+    .share-preview {
+      width: 100%;
+      min-height: 112px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: #FCFBF8;
+      color: var(--ink);
+      line-height: 1.5;
+      margin-bottom: 10px;
+      resize: vertical;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .secondary-btn {
+      background: var(--surface-soft);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 12px;
+      font-weight: 800;
+      cursor: pointer;
+      min-height: 48px;
+    }
+
+    .danger-btn {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1.5px solid #E9B9B5;
+      border-radius: 12px;
+      padding: 13px 12px;
+      font-weight: 800;
+      cursor: pointer;
+      min-height: 48px;
+      width: 100%;
+    }
+
+    .backup-note {
+      background: var(--accent-soft);
+      border: 1px solid #E3CDA9;
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 0.88rem;
+      color: #6B4416;
+      margin-top: 10px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #FFFFFF;
+      border-top: 1.5px solid var(--border);
+      box-shadow: 0 -4px 18px rgba(36, 30, 24, 0.08);
+      z-index: 50;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .bottom-nav-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      padding: 10px 6px 11px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.86rem;
+      min-height: 62px;
+      position: relative;
+    }
+
+    .nav-tab .tab-ico {
+      font-size: 1.35rem;
+      line-height: 1.1;
+    }
+
+    .nav-tab.active {
+      color: var(--primary-dark);
+      font-weight: 900;
+    }
+
+    .nav-tab.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 20%;
+      right: 20%;
+      height: 3.5px;
+      background: var(--primary);
+      border-radius: 0 0 4px 4px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 20, 15, 0.56);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+      padding: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      background: var(--surface);
+      width: 100%;
+      max-width: 640px;
+      max-height: 88vh;
+      border-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.28);
+    }
+
+    .modal-header {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-soft);
+    }
+
+    .modal-header h3 {
+      font-size: 1.25rem;
+      font-weight: 900;
+    }
+
+    .modal-sub {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+
+    .close-btn {
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-weight: 800;
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .modal-body {
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .chapter-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 520px) {
+      .chapter-grid {
+        grid-template-columns: repeat(7, 1fr);
+      }
+    }
+
+    .ch-btn {
+      border: 2px solid var(--border);
+      background: #FFFFFF;
+      color: var(--ink);
+      border-radius: 12px;
+      min-height: 52px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.14s;
+    }
+
+    .ch-btn.read {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .ch-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Confirm Modal */
+    .confirm-box {
+      padding: 22px 20px;
+      text-align: center;
+    }
+
+    .confirm-box h3 {
+      font-size: 1.2rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .confirm-box p {
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 80px;
+      transform: translateX(-50%) translateY(20px);
+      background: #241E18;
+      color: #FFFFFF;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s, transform 0.22s;
+      z-index: 200;
+      max-width: 90vw;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body data-size="sm">
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">📖</div>
+          <div>
+            <h1>함께 읽는 성경 읽기표</h1>
+            <p>누르면 자동으로 저장됩니다</p>
+          </div>
+        </div>
+        <div class="size-control" role="group" aria-label="글자 크기 조절">
+          <button type="button" class="size-btn active" data-size="sm">보통</button>
+          <button type="button" class="size-btn" data-size="md">크게</button>
+          <button type="button" class="size-btn" data-size="lg">아주 크게</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Overall Progress -->
+    <section class="summary-card" aria-label="전체 읽기 진행률">
+      <div class="summary-head">
+        <div class="summary-title">전체 성경 통독 진행률</div>
+        <div class="summary-percent" id="overallPercent">0%</div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="overallBar"></div>
+      </div>
+      <div class="summary-stats">
+        <div class="stat-box">
+          <div class="stat-label">전체</div>
+          <div class="stat-value" id="overallCount">0 / 1189장</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">구약 (39권)</div>
+          <div class="stat-value" id="otCount">0 / 929장</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">신약 (27권)</div>
+          <div class="stat-value" id="ntCount">0 / 260장</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="quick-actions">
+      <button type="button" class="action-btn btn-today-jump" id="btnJumpToday">📅 오늘의 말씀 보기</button>
+      <button type="button" class="action-btn btn-kakao" id="btnQuickShare">💬 카톡 공유 문구</button>
+    </div>
+
+    <!-- View 1: Today's Reading -->
+    <section id="view-today" class="view active" aria-label="오늘의 말씀">
+      <div class="today-card">
+        <div class="today-nav">
+          <button type="button" class="nav-arrow" id="btnPrevDay">◀ 이전</button>
+          <div class="today-date-wrap">
+            <div class="today-day-badge" id="dayBadge">1일차</div>
+            <div class="today-date" id="todayDateLabel">오늘의 읽기</div>
+          </div>
+          <button type="button" class="nav-arrow" id="btnNextDay">다음 ▶</button>
+        </div>
+
+        <div class="today-reading-list" id="todayReadingList"></div>
+
+        <button type="button" class="big-primary-btn" id="btnCompleteDay">오늘 말씀 모두 완료 체크하기</button>
+
+        <div class="reset-today-row">
+          <button type="button" class="text-link-btn" id="btnGoActualToday">오늘 날짜로 돌아가기</button>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h2>💡 어르신 사용 안내</h2>
+        <p class="info-desc" style="margin-bottom:0;">
+          읽으신 장을 한 번만 누르면 초록색으로 바뀌며 이 휴대폰에 자동 저장됩니다.
+          위쪽 오른쪽에서 <strong>크게</strong> 또는 <strong>아주 크게</strong>를 누르시면 글씨가 커집니다.
+        </p>
+      </div>
+    </section>
+
+    <!-- View 2: All 66 Books -->
+    <section id="view-books" class="view" aria-label="성경 66권 읽기표">
+      <div class="filter-card">
+        <div class="segment-tabs" role="tablist">
+          <button type="button" class="segment-btn active" data-testament="all">전체 66권</button>
+          <button type="button" class="segment-btn" data-testament="OT">구약 39권</button>
+          <button type="button" class="segment-btn" data-testament="NT">신약 27권</button>
+        </div>
+        <div class="search-row">
+          <input type="text" id="bookSearch" class="search-input" placeholder="성경 이름 찾기 (예: 시편, 요한)" aria-label="성경 이름 검색">
+          <button type="button" id="btnOnlyUnread" class="filter-toggle">남은 책만</button>
+        </div>
+      </div>
+
+      <div class="book-grid" id="bookGrid"></div>
+      <div class="empty-state" id="emptyBooks" style="display:none;">조건에 맞는 성경이 없습니다.</div>
+    </section>
+
+    <!-- View 3: Share & Home Screen Guide -->
+    <section id="view-guide" class="view" aria-label="홈 화면 저장 및 카톡 공유">
+      <div class="info-card">
+        <h2>💬 카톡으로 공유하기</h2>
+        <p class="info-desc">
+          아래 문구를 복사해 가족이나 구역·목장 카톡방에 붙여넣기 하시면 됩니다.
+        </p>
+        <textarea id="shareTextArea" class="share-preview" readonly aria-label="카톡 공유 문구 미리보기"></textarea>
+        <div class="btn-row">
+          <button type="button" class="action-btn btn-kakao" id="btnCopyShare">문구 복사하기</button>
+          <button type="button" class="secondary-btn" id="btnNativeShare">공유 창 열기</button>
+        </div>
+        <div class="backup-note">
+          <strong>팁:</strong> 웹에 올린 뒤에는 카톡방에 주소(링크)만 보내면 어르신들이 누르자마자 바로 열 수 있습니다.
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h2>📲 휴대폰 홈 화면에 저장하기</h2>
+        <p class="info-desc">
+          매번 카톡을 찾지 않아도, 바탕화면 아이콘을 누르면 앱처럼 바로 열립니다.
+        </p>
+        <h3 style="font-size:1rem; font-weight:800; margin:10px 0 8px; color:var(--primary-dark);">갤럭시 / 안드로이드 휴대폰</h3>
+        <ul class="step-list">
+          <li class="step-item">
+            <span class="step-num">1</span>
+            <div class="step-text">카톡에서 열었다면 오른쪽 아래 <strong>점 3개(⋮)</strong> → <strong>다른 브라우저로 열기</strong>를 누릅니다.</div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">2</span>
+            <div class="step-text">화면 아래(또는 위) <strong>메뉴(≡ 또는 ⋮)</strong>를 누른 뒤 <strong>홈 화면에 추가</strong>를 누릅니다.</div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">3</span>
+            <div class="step-text"><strong>추가</strong>를 누르면 바탕화면에 <strong>성경읽기표</strong> 아이콘이 생깁니다.</div>
+          </li>
+        </ul>
+
+        <h3 style="font-size:1rem; font-weight:800; margin:16px 0 8px; color:var(--primary-dark);">아이폰 (iPhone)</h3>
+        <ul class="step-list">
+          <li class="step-item">
+            <span class="step-num">1</span>
+            <div class="step-text">카톡에서 연 뒤 오른쪽 아래 <strong>점 3개</strong> → <strong>Safari로 열기</strong>를 누릅니다.</div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">2</span>
+            <div class="step-text">화면 맨 아래 가운데 <strong>공유 버튼(네모 위 화살표)</strong>을 누릅니다.</div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">3</span>
+            <div class="step-text"><strong>홈 화면에 추가</strong> → 오른쪽 위 <strong>추가</strong>를 누르면 완료됩니다.</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <h2>💾 읽기 기록 백업 · 복원</h2>
+        <p class="info-desc">
+          휴대폰을 바꿀 때를 대비해 기록을 파일이나 코드로 저장해 둘 수 있습니다.
+        </p>
+        <div class="btn-row" style="margin-bottom:10px;">
+          <button type="button" class="secondary-btn" id="btnExportBackup">기록 백업 복사</button>
+          <button type="button" class="secondary-btn" id="btnOpenImport">기록 불러오기</button>
+        </div>
+        <button type="button" class="danger-btn" id="btnAskReset">전체 기록 처음부터 다시 시작</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Tab Navigation -->
+  <nav class="bottom-nav" aria-label="하단 메뉴">
+    <div class="bottom-nav-inner">
+      <button type="button" class="nav-tab active" data-view="today">
+        <span class="tab-ico" aria-hidden="true">📅</span>
+        <span>오늘의 말씀</span>
+      </button>
+      <button type="button" class="nav-tab" data-view="books">
+        <span class="tab-ico" aria-hidden="true">📖</span>
+        <span>전체 66권</span>
+      </button>
+      <button type="button" class="nav-tab" data-view="guide">
+        <span class="tab-ico" aria-hidden="true">📲</span>
+        <span>저장·공유</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Book Chapters Modal -->
+  <div class="modal-backdrop" id="bookModal" role="dialog" aria-modal="true" aria-labelledby="modalBookTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalBookTitle">창세기</h3>
+          <div class="modal-sub" id="modalBookSub">0 / 50장 읽음</div>
+        </div>
+        <button type="button" class="close-btn" id="btnCloseBookModal">닫기</button>
+      </div>
+      <div class="modal-body">
+        <div class="chapter-actions">
+          <button type="button" class="big-primary-btn" id="btnMarkBookAll" style="min-height:46px; padding:10px; font-size:0.95rem;">이 책 모두 완료</button>
+          <button type="button" class="secondary-btn" id="btnClearBookAll" style="min-height:46px; padding:10px; font-size:0.95rem;">이 책 모두 지우기</button>
+        </div>
+        <div class="chapter-grid" id="chapterGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Import Modal -->
+  <div class="modal-backdrop" id="importModal" role="dialog" aria-modal="true" aria-labelledby="importTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="importTitle">백업 기록 불러오기</h3>
+        <button type="button" class="close-btn" id="btnCloseImportModal">닫기</button>
+      </div>
+      <div class="modal-body">
+        <p class="info-desc">전에 복사해 둔 백업 코드를 아래 칸에 붙여넣고 적용을 눌러주세요.</p>
+        <textarea id="importCodeInput" class="share-preview" placeholder='{"read":{...}}'></textarea>
+        <button type="button" class="big-primary-btn" id="btnApplyImport">기록 불러오기 적용</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Confirm Modal -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-sheet" style="max-width:420px;">
+      <div class="confirm-box">
+        <h3 id="confirmTitle">전체 기록을 지울까요?</h3>
+        <p>체크한 성경 읽기 기록이 모두 사라지고 0장부터 다시 시작합니다.</p>
+        <div class="btn-row">
+          <button type="button" class="secondary-btn" id="btnCancelReset">취소</button>
+          <button type="button" class="danger-btn" id="btnConfirmReset">모두 지우기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'korean_bible_reading_plan_v1';
+      const SIZE_KEY = 'korean_bible_font_size_v1';
+
+      // 구약 39권 (929장) + 신약 27권 (260장) = 총 66권 (1,189장)
+      const BOOKS = [
+        // Old Testament
+        { id: 'gen', name: '창세기', t: 'OT', c: 50 },
+        { id: 'exo', name: '출애굽기', t: 'OT', c: 40 },
+        { id: 'lev', name: '레위기', t: 'OT', c: 27 },
+        { id: 'num', name: '민수기', t: 'OT', c: 36 },
+        { id: 'deu', name: '신명기', t: 'OT', c: 34 },
+        { id: 'jos', name: '여호수아', t: 'OT', c: 24 },
+        { id: 'jdg', name: '사사기', t: 'OT', c: 21 },
+        { id: 'rut', name: '룻기', t: 'OT', c: 4 },
+        { id: '1sa', name: '사무엘상', t: 'OT', c: 31 },
+        { id: '2sa', name: '사무엘하', t: 'OT', c: 24 },
+        { id: '1ki', name: '열왕기상', t: 'OT', c: 22 },
+        { id: '2ki', name: '열왕기하', t: 'OT', c: 25 },
+        { id: '1ch', name: '역대상', t: 'OT', c: 29 },
+        { id: '2ch', name: '역대하', t: 'OT', c: 36 },
+        { id: 'ezr', name: '에스라', t: 'OT', c: 10 },
+        { id: 'neh', name: '느헤미야', t: 'OT', c: 13 },
+        { id: 'est', name: '에스더', t: 'OT', c: 10 },
+        { id: 'job', name: '욥기', t: 'OT', c: 42 },
+        { id: 'psa', name: '시편', t: 'OT', c: 150 },
+        { id: 'pro', name: '잠언', t: 'OT', c: 31 },
+        { id: 'ecc', name: '전도서', t: 'OT', c: 12 },
+        { id: 'sng', name: '아가', t: 'OT', c: 8 },
+        { id: 'isa', name: '이사야', t: 'OT', c: 66 },
+        { id: 'jer', name: '예레미야', t: 'OT', c: 52 },
+        { id: 'lam', name: '예레미야애가', t: 'OT', c: 5 },
+        { id: 'ezk', name: '에스겔', t: 'OT', c: 48 },
+        { id: 'dan', name: '다니엘', t: 'OT', c: 12 },
+        { id: 'hos', name: '호세아', t: 'OT', c: 14 },
+        { id: 'jol', name: '요엘', t: 'OT', c: 3 },
+        { id: 'amo', name: '아모스', t: 'OT', c: 9 },
+        { id: 'oba', name: '오바댜', t: 'OT', c: 1 },
+        { id: 'jon', name: '요나', t: 'OT', c: 4 },
+        { id: 'mic', name: '미가', t: 'OT', c: 7 },
+        { id: 'nah', name: '나훔', t: 'OT', c: 3 },
+        { id: 'hab', name: '하박국', t: 'OT', c: 3 },
+        { id: 'zep', name: '스바냐', t: 'OT', c: 3 },
+        { id: 'hag', name: '학개', t: 'OT', c: 2 },
+        { id: 'zec', name: '스가랴', t: 'OT', c: 14 },
+        { id: 'mal', name: '말라기', t: 'OT', c: 4 },
+        // New Testament
+        { id: 'mat', name: '마태복음', t: 'NT', c: 28 },
+        { id: 'mrk', name: '마가복음', t: 'NT', c: 16 },
+        { id: 'luk', name: '누가복음', t: 'NT', c: 24 },
+        { id: 'jhn', name: '요한복음', t: 'NT', c: 21 },
+        { id: 'act', name: '사도행전', t: 'NT', c: 28 },
+        { id: 'rom', name: '로마서', t: 'NT', c: 16 },
+        { id: '1co', name: '고린도전서', t: 'NT', c: 16 },
+        { id: '2co', name: '고린도후서', t: 'NT', c: 13 },
+        { id: 'gal', name: '갈라디아서', t: 'NT', c: 6 },
+        { id: 'eph', name: '에베소서', t: 'NT', c: 6 },
+        { id: 'php', name: '빌립보서', t: 'NT', c: 4 },
+        { id: 'col', name: '골로새서', t: 'NT', c: 4 },
+        { id: '1th', name: '데살로니가전서', t: 'NT', c: 5 },
+        { id: '2th', name: '데살로니가후서', t: 'NT', c: 3 },
+        { id: '1ti', name: '디모데전서', t: 'NT', c: 6 },
+        { id: '2ti', name: '디모데후서', t: 'NT', c: 4 },
+        { id: 'tit', name: '디도서', t: 'NT', c: 3 },
+        { id: 'phm', name: '빌레몬서', t: 'NT', c: 1 },
+        { id: 'heb', name: '히브리서', t: 'NT', c: 13 },
+        { id: 'jas', name: '야고보서', t: 'NT', c: 5 },
+        { id: '1pe', name: '베드로전서', t: 'NT', c: 5 },
+        { id: '2pe', name: '베드로후서', t: 'NT', c: 3 },
+        { id: '1jn', name: '요한일서', t: 'NT', c: 5 },
+        { id: '2jn', name: '요한이서', t: 'NT', c: 1 },
+        { id: '3jn', name: '요한삼서', t: 'NT', c: 1 },
+        { id: 'jud', name: '유다서', t: 'NT', c: 1 },
+        { id: 'rev', name: '요한계시록', t: 'NT', c: 22 }
+      ];
+
+      // Flatten all 1,189 chapters in canonical order
+      const ALL_CHAPTERS = [];
+      const BOOK_MAP = {};
+      let TOTAL_OT = 0;
+      let TOTAL_NT = 0;
+      BOOKS.forEach(b => {
+        BOOK_MAP[b.id] = b;
+        if (b.t === 'OT') TOTAL_OT += b.c;
+        else TOTAL_NT += b.c;
+        for (let i = 1; i <= b.c; i++) {
+          ALL_CHAPTERS.push({ bookId: b.id, name: b.name, t: b.t, ch: i, key: `${b.id}:${i}` });
+        }
+      });
+      const TOTAL_CHAPTERS = ALL_CHAPTERS.length; // 1189
+
+      // Distribute 1,189 chapters across 365 days evenly (some days 3, some days 4)
+      const PLAN_365 = [];
+      let cursor = 0;
+      for (let d = 0; d < 365; d++) {
+        const remainingChapters = TOTAL_CHAPTERS - cursor;
+        const remainingDays = 365 - d;
+        const count = Math.ceil(remainingChapters / remainingDays);
+        PLAN_365.push(ALL_CHAPTERS.slice(cursor, cursor + count));
+        cursor += count;
+      }
+
+      // Compute day-of-year (1..365)
+      function getActualDayIndex() {
+        const now = new Date();
+        const start = new Date(now.getFullYear(), 0, 1);
+        const diff = Math.floor((now - start) / 86400000);
+        return Math.max(0, Math.min(364, diff));
+      }
+
+      function formatDateFromDayIndex(idx) {
+        const year = new Date().getFullYear();
+        const d = new Date(year, 0, 1 + idx);
+        const days = ['일', '월', '화', '수', '목', '금', '토'];
+        return `${d.getMonth() + 1}월 ${d.getDate()}일 (${days[d.getDay()]})`;
+      }
+
+      // Group contiguous chapters in a day list for readable labels (e.g., "창세기 1~4장")
+      function groupReadings(chList) {
+        const groups = [];
+        chList.forEach(item => {
+          const last = groups[groups.length - 1];
+          if (last && last.bookId === item.bookId && last.end === item.ch - 1) {
+            last.end = item.ch;
+            last.items.push(item);
+          } else {
+            groups.push({ bookId: item.bookId, name: item.name, start: item.ch, end: item.ch, items: [item] });
+          }
+        });
+        return groups.map(g => ({
+          ...g,
+          label: g.start === g.end ? `${g.name} ${g.start}장` : `${g.name} ${g.start}~${g.end}장`
+        }));
+      }
+
+      // State
+      let readSet = loadState();
+      let currentView = 'today';
+      let currentDayIndex = getActualDayIndex();
+      let currentTestament = 'all';
+      let onlyUnread = false;
+      let activeModalBookId = null;
+      let toastTimer = null;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return new Set();
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.read)) {
+            return new Set(parsed.read);
+          }
+        } catch (e) {}
+        return new Set();
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ read: Array.from(readSet) }));
+        } catch (e) {}
+      }
+
+      function loadFontSize() {
+        try {
+          const s = localStorage.getItem(SIZE_KEY);
+          if (s === 'sm' || s === 'md' || s === 'lg') return s;
+        } catch (e) {}
+        return 'sm';
+      }
+
+      function setFontSize(size) {
+        document.body.setAttribute('data-size', size);
+        document.querySelectorAll('.size-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.size === size);
+        });
+        try {
+          localStorage.setItem(SIZE_KEY, size);
+        } catch (e) {}
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+      }
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast(successMsg);
+          }).catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (e) {
+          showToast('복사가 어렵습니다. 글씨를 길게 눌러 복사해 주세요.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function getProgressCounts() {
+        let total = 0, ot = 0, nt = 0;
+        const byBook = {};
+        BOOKS.forEach(b => byBook[b.id] = 0);
+        readSet.forEach(key => {
+          const [bookId] = key.split(':');
+          const b = BOOK_MAP[bookId];
+          if (!b) return;
+          total++;
+          byBook[bookId]++;
+          if (b.t === 'OT') ot++;
+          else nt++;
+        });
+        return { total, ot, nt, byBook };
+      }
+
+      function buildShareMessage() {
+        const stats = getProgressCounts();
+        const pct = Math.round((stats.total / TOTAL_CHAPTERS) * 100);
+        const dayReadings = groupReadings(PLAN_365[currentDayIndex]).map(g => g.label).join(', ');
+        const url = window.location.href;
+        const hasWebUrl = url.startsWith('http://') || url.startsWith('https://');
+        const linkLine = hasWebUrl ? `\n\n▶ 성경 읽기표 바로 열기\n${url}` : '';
+        return `📖 [함께 읽는 성경 읽기표]\n• 오늘(${currentDayIndex + 1}일차) 말씀: ${dayReadings}\n• 현재 나의 읽기: ${stats.total} / ${TOTAL_CHAPTERS}장 (${pct}% 완료)\n\n오늘도 말씀 안에서 평안한 하루 보내세요.${linkLine}`;
+      }
+
+      function renderSummary() {
+        const { total, ot, nt } = getProgressCounts();
+        const pct = Math.round((total / TOTAL_CHAPTERS) * 100);
+        document.getElementById('overallPercent').textContent = `${pct}%`;
+        document.getElementById('overallBar').style.width = `${pct}%`;
+        document.getElementById('overallCount').textContent = `${total} / ${TOTAL_CHAPTERS}장`;
+        document.getElementById('otCount').textContent = `${ot} / ${TOTAL_OT}장`;
+        document.getElementById('ntCount').textContent = `${nt} / ${TOTAL_NT}장`;
+        document.getElementById('shareTextArea').value = buildShareMessage();
+      }
+
+      function renderToday() {
+        const listEl = document.getElementById('todayReadingList');
+        const badgeEl = document.getElementById('dayBadge');
+        const dateEl = document.getElementById('todayDateLabel');
+        const completeBtn = document.getElementById('btnCompleteDay');
+        const actualIdx = getActualDayIndex();
+
+        badgeEl.textContent = currentDayIndex === actualIdx
+          ? `오늘 · ${currentDayIndex + 1}일차`
+          : `${currentDayIndex + 1}일차 / 365일`;
+        dateEl.textContent = formatDateFromDayIndex(currentDayIndex);
+
+        const chapters = PLAN_365[currentDayIndex];
+        const allDone = chapters.every(ch => readSet.has(ch.key));
+
+        listEl.innerHTML = '';
+        chapters.forEach(ch => {
+          const isDone = readSet.has(ch.key);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `reading-item ${isDone ? 'done' : ''}`;
+          btn.innerHTML = `
+            <div>
+              <div class="reading-item-text">${ch.name} ${ch.ch}장</div>
+              <div class="reading-item-sub">${ch.t === 'OT' ? '구약' : '신약'} · ${isDone ? '읽기 완료' : '눌러서 완료 체크'}</div>
+            </div>
+            <div class="check-circle" aria-hidden="true">${isDone ? '✓' : ''}</div>
+          `;
+          btn.addEventListener('click', () => {
+            if (readSet.has(ch.key)) readSet.delete(ch.key);
+            else readSet.add(ch.key);
+            saveState();
+            renderAll();
+          });
+          listEl.appendChild(btn);
+        });
+
+        if (allDone) {
+          completeBtn.textContent = '✓ 오늘 말씀을 모두 읽으셨습니다! (눌러서 취소)';
+          completeBtn.classList.add('all-done');
+        } else {
+          completeBtn.textContent = '오늘 말씀 모두 완료 체크하기';
+          completeBtn.classList.remove('all-done');
+        }
+      }
+
+      function renderBooks() {
+        const grid = document.getElementById('bookGrid');
+        const empty = document.getElementById('emptyBooks');
+        const q = document.getElementById('bookSearch').value.trim().toLowerCase();
+        const { byBook } = getProgressCounts();
+
+        const filtered = BOOKS.filter(b => {
+          if (currentTestament !== 'all' && b.t !== currentTestament) return false;
+          if (q && !b.name.toLowerCase().includes(q)) return false;
+          if (onlyUnread && byBook[b.id] >= b.c) return false;
+          return true;
+        });
+
+        grid.innerHTML = '';
+        if (filtered.length === 0) {
+          empty.style.display = 'block';
+          return;
+        }
+        empty.style.display = 'none';
+
+        filtered.forEach(b => {
+          const read = byBook[b.id] || 0;
+          const pct = Math.round((read / b.c) * 100);
+          const done = read >= b.c;
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = `book-card ${done ? 'completed' : ''}`;
+          card.innerHTML = `
+            <div class="book-card-top">
+              <span class="book-name">${b.name}</span>
+              <span class="book-badge">${done ? '완료' : (b.t === 'OT' ? '구약' : '신약')}</span>
+            </div>
+            <div class="book-count">${read} / ${b.c}장 (${pct}%)</div>
+            <div class="mini-track"><div class="mini-fill" style="width:${pct}%"></div></div>
+          `;
+          card.addEventListener('click', () => openBookModal(b.id));
+          grid.appendChild(card);
+        });
+      }
+
+      function openBookModal(bookId) {
+        activeModalBookId = bookId;
+        renderBookModal();
+        document.getElementById('bookModal').classList.add('open');
+      }
+
+      function closeBookModal() {
+        document.getElementById('bookModal').classList.remove('open');
+        activeModalBookId = null;
+      }
+
+      function renderBookModal() {
+        if (!activeModalBookId) return;
+        const b = BOOK_MAP[activeModalBookId];
+        if (!b) return;
+        const grid = document.getElementById('chapterGrid');
+        let readCount = 0;
+        grid.innerHTML = '';
+        for (let i = 1; i <= b.c; i++) {
+          const key = `${b.id}:${i}`;
+          const isRead = readSet.has(key);
+          if (isRead) readCount++;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `ch-btn ${isRead ? 'read' : ''}`;
+          btn.textContent = `${i}`;
+          btn.setAttribute('aria-label', `${b.name} ${i}장 ${isRead ? '읽음' : '안 읽음'}`);
+          btn.addEventListener('click', () => {
+            if (readSet.has(key)) readSet.delete(key);
+            else readSet.add(key);
+            saveState();
+            renderBookModal();
+            renderAll();
+          });
+          grid.appendChild(btn);
+        }
+        document.getElementById('modalBookTitle').textContent = b.name;
+        document.getElementById('modalBookSub').textContent = `${readCount} / ${b.c}장 읽음`;
+      }
+
+      function switchView(viewName) {
+        currentView = viewName;
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        document.getElementById(`view-${viewName}`).classList.add('active');
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+          tab.classList.toggle('active', tab.dataset.view === viewName);
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function renderAll() {
+        renderSummary();
+        renderToday();
+        renderBooks();
+      }
+
+      // Wire events
+      document.querySelectorAll('.size-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setFontSize(btn.dataset.size);
+          showToast(`글자 크기를 '${btn.textContent}'로 바꿨습니다.`);
+        });
+      });
+
+      document.querySelectorAll('.nav-tab').forEach(tab => {
+        tab.addEventListener('click', () => switchView(tab.dataset.view));
+      });
+
+      document.getElementById('btnJumpToday').addEventListener('click', () => {
+        currentDayIndex = getActualDayIndex();
+        renderToday();
+        switchView('today');
+      });
+
+      document.getElementById('btnQuickShare').addEventListener('click', () => {
+        copyText(buildShareMessage(), '카톡 공유 문구를 복사했습니다. 붙여넣기 하세요!');
+      });
+
+      document.getElementById('btnPrevDay').addEventListener('click', () => {
+        currentDayIndex = (currentDayIndex - 1 + 365) % 365;
+        renderToday();
+        renderSummary();
+      });
+
+      document.getElementById('btnNextDay').addEventListener('click', () => {
+        currentDayIndex = (currentDayIndex + 1) % 365;
+        renderToday();
+        renderSummary();
+      });
+
+      document.getElementById('btnGoActualToday').addEventListener('click', () => {
+        currentDayIndex = getActualDayIndex();
+        renderToday();
+        renderSummary();
+        showToast('오늘 날짜로 돌아왔습니다.');
+      });
+
+      document.getElementById('btnCompleteDay').addEventListener('click', () => {
+        const chapters = PLAN_365[currentDayIndex];
+        const allDone = chapters.every(ch => readSet.has(ch.key));
+        if (allDone) {
+          chapters.forEach(ch => readSet.delete(ch.key));
+          showToast('오늘 완료 체크를 취소했습니다.');
+        } else {
+          chapters.forEach(ch => readSet.add(ch.key));
+          showToast('오늘 말씀을 모두 완료했습니다! 참 잘하셨습니다.');
+        }
+        saveState();
+        renderAll();
+      });
+
+      document.querySelectorAll('.segment-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentTestament = btn.dataset.testament;
+          document.querySelectorAll('.segment-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderBooks();
+        });
+      });
+
+      document.getElementById('bookSearch').addEventListener('input', renderBooks);
+
+      document.getElementById('btnOnlyUnread').addEventListener('click', (e) => {
+        onlyUnread = !onlyUnread;
+        e.currentTarget.classList.toggle('active', onlyUnread);
+        renderBooks();
+      });
+
+      document.getElementById('btnCloseBookModal').addEventListener('click', closeBookModal);
+      document.getElementById('bookModal').addEventListener('click', (e) => {
+        if (e.target.id === 'bookModal') closeBookModal();
+      });
+
+      document.getElementById('btnMarkBookAll').addEventListener('click', () => {
+        if (!activeModalBookId) return;
+        const b = BOOK_MAP[activeModalBookId];
+        for (let i = 1; i <= b.c; i++) readSet.add(`${b.id}:${i}`);
+        saveState();
+        renderBookModal();
+        renderAll();
+        showToast(`${b.name} 전체를 완료 처리했습니다.`);
+      });
+
+      document.getElementById('btnClearBookAll').addEventListener('click', () => {
+        if (!activeModalBookId) return;
+        const b = BOOK_MAP[activeModalBookId];
+        for (let i = 1; i <= b.c; i++) readSet.delete(`${b.id}:${i}`);
+        saveState();
+        renderBookModal();
+        renderAll();
+        showToast(`${b.name} 체크를 모두 지웠습니다.`);
+      });
+
+      document.getElementById('btnCopyShare').addEventListener('click', () => {
+        copyText(document.getElementById('shareTextArea').value, '카톡에 붙여넣기 할 문구를 복사했습니다.');
+      });
+
+      document.getElementById('btnNativeShare').addEventListener('click', async () => {
+        const msg = document.getElementById('shareTextArea').value;
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: '함께 읽는 성경 읽기표', text: msg });
+          } catch (e) {}
+        } else {
+          copyText(msg, '공유 창이 없어 문구를 복사했습니다. 카톡에 붙여넣어 주세요.');
+        }
+      });
+
+      document.getElementById('btnExportBackup').addEventListener('click', () => {
+        const payload = JSON.stringify({ read: Array.from(readSet) });
+        copyText(payload, '백업 코드를 복사했습니다. 카톡 나에게 보내기에 저장해 두세요!');
+      });
+
+      document.getElementById('btnOpenImport').addEventListener('click', () => {
+        document.getElementById('importCodeInput').value = '';
+        document.getElementById('importModal').classList.add('open');
+      });
+
+      document.getElementById('btnCloseImportModal').addEventListener('click', () => {
+        document.getElementById('importModal').classList.remove('open');
+      });
+
+      document.getElementById('importModal').addEventListener('click', (e) => {
+        if (e.target.id === 'importModal') document.getElementById('importModal').classList.remove('open');
+      });
+
+      document.getElementById('btnApplyImport').addEventListener('click', () => {
+        const raw = document.getElementById('importCodeInput').value.trim();
+        try {
+          const parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.read)) throw new Error('invalid');
+          const validKeys = new Set(ALL_CHAPTERS.map(c => c.key));
+          readSet = new Set(parsed.read.filter(k => validKeys.has(k)));
+          saveState();
+          document.getElementById('importModal').classList.remove('open');
+          renderAll();
+          showToast('백업 기록을 성공적으로 불러왔습니다.');
+        } catch (e) {
+          showToast('백업 코드 형식이 맞지 않습니다. 다시 확인해 주세요.');
+        }
+      });
+
+      document.getElementById('btnAskReset').addEventListener('click', () => {
+        document.getElementById('confirmModal').classList.add('open');
+      });
+
+      document.getElementById('btnCancelReset').addEventListener('click', () => {
+        document.getElementById('confirmModal').classList.remove('open');
+      });
+
+      document.getElementById('confirmModal').addEventListener('click', (e) => {
+        if (e.target.id === 'confirmModal') document.getElementById('confirmModal').classList.remove('open');
+      });
+
+      document.getElementById('btnConfirmReset').addEventListener('click', () => {
+        readSet.clear();
+        saveState();
+        document.getElementById('confirmModal').classList.remove('open');
+        renderAll();
+        showToast('모든 기록을 초기화했습니다.');
+      });
+
+      // Init
+      setFontSize(loadFontSize());
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
